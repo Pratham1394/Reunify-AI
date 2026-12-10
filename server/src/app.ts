@@ -1,6 +1,6 @@
 import express, { type NextFunction, type Request, type Response } from 'express';
 import cors from 'cors';
-import helmet from 'helmet';
+import { createRequire } from 'node:module';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -23,6 +23,10 @@ import {
   runOwnershipVerificationAgent,
 } from './services/agentOrchestrator.js';
 import { createNotification } from './services/notificationService.js';
+const require = createRequire(import.meta.url);
+const helmet = require('helmet') as (
+  options?: Record<string, unknown>
+) => import('express').RequestHandler;
 
 export function createApp(db: Database.Database) {
   const app = express();
